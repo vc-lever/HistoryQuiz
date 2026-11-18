@@ -6,13 +6,14 @@ def transform(input_json: dict) -> dict:
     timestamp = datetime.now().isoformat()
     submission_id = str(uuid.uuid4())
 
-    questions = []
+    questions = {}
     for q in range(1, 6):
         question_key = f'question_{q}'
         question_text = input_json[question_key]
         answers = []
         correct_answer_key = f'correct_answer{q}'
         correct_answer = input_json[correct_answer_key]
+        question_id = str(uuid.uuid4())
         for a in range(1, 5):
             answer_key = f'question_{q}_answer_{a}'
             answer_text = input_json[answer_key]
@@ -24,17 +25,34 @@ def transform(input_json: dict) -> dict:
             # assemble question in the output format
             'question': question_text,
             'uuid': submission_id,
+            'question_id': question_id,
             'answers': answers,
-            'correct answer': correct_answer
-            
+            'correct_answer': correct_answer
         }
-        questions.append(question)      
+        questions[question_id] = question
     return questions
 
 
+def transform2(input_json):
+    result = {}
+    for question in input_json:
+        question_id = str(uuid.uuid4())
+        question['question_id'] = question_id
+        result[question_id] = question
+    return result
+
+
+
 if __name__ == '__main__':
-    with open(r'data\test_submission.json') as f:
-       input_json = json.load(f)
-    output_json = transform(input_json)
-    with open(r'data\transformed_submission.json', 'w') as f:
-        json.dump(output_json, f, indent=4)
+    if False:
+        with open(r'data\test_submission.json') as f:
+            input_json = json.load(f)
+            output_json = transform(input_json)
+            with open(r'data\transformed_submission.json', 'w') as f:
+                json.dump(output_json, f, indent=4)
+    else:
+        with open(r'data\old_transformed_submission.json') as f:
+            input_json = json.load(f)
+            output_json = transform2(input_json)
+            with open(r'data\transformed_submission.json', 'w') as f:
+                json.dump(output_json, f, indent=4)
