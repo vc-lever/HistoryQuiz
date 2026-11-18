@@ -48,6 +48,20 @@ def on_submit():
 
     return flask.jsonify(status=200, error=None), 200
 
+@application.route('/api/get_questions', methods=['GET'])
+def on_get_questions():
+    logging.info('Received get_questions')
+    with lock:
+        try:
+            with open(DATA_FILE) as f:
+                questions = json.load(f)
+        except:
+                return flask.jsonify(status=400, error="Failed to load questions file")
+
+    return flask.jsonify(status=200, error=None, questions=questions), 200
+
+
+
 if __name__ == '__main__':
     application.run(host='0.0.0.0', port=80, debug=True)
     
