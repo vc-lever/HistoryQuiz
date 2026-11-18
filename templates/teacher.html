@@ -8,3 +8,14 @@
 </head>
 <body>
     <h1>displayed questions</h1>
+    <div id="displayed_questions"></div>
+    <br>
+    <form id="question_details"></form>
+    <button id="save_button" type="button">Save</button>
+    <button id="delete_button" type="button">Delete</button>
+    <p id="request_status" role="status" aria-live="polite"></p>
+
+    <script src="{{ url_for('static', filename='teacher.js') }}"></script>
+
+</body>
+</html>

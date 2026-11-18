@@ -1,0 +1,152 @@
+let questions = null
+
+function renderQuestions()
+{
+    const display = document.getElementById("displayed_questions")
+    display.replaceChildren()
+    Object.entries(questions).forEach(([key, question]) => {
+
+        const row = document.createElement("div")
+        row.style.display = "flex"
+        row.style.alignItems = "center"
+        row.style.gap = "0.5rem"
+
+        const radio_button = document.createElement("input")
+        radio_button.setAttribute("id", key)
+        radio_button.setAttribute("name", "question_id")
+        radio_button.setAttribute("value", key)
+        radio_button.setAttribute("type", "radio")
+        radio_button.addEventListener("change", onSelectQuestion)
+        
+        row.appendChild(radio_button)
+
+        const label = document.createElement("label")
+        label.setAttribute("for", key)
+        label.textContent = `${question.question}`
+        row.appendChild(label)
+
+        display.appendChild(row)
+    });
+}
+
+function onSelectQuestion()
+{  
+    const question_id = getSelectedQuestionId()
+    const question = questions[question_id]
+    const question_details = document.getElementById("question_details")
+    question_details.replaceChildren()
+    
+    const author = document.createElement("p")
+    author.textContent = "author: " + question.student_name
+    question_details.appendChild(author)
+    
+    const timestamp = document.createElement("p")
+    timestamp.textContent = "time submitted: " + question.timestamp
+    question_details.appendChild(timestamp)
+
+    const question_text_label = document.createElement("label")
+    question_text_label.setAttribute("for", "question")
+    question_text_label.textContent = "question text:"
+    question_details.appendChild(question_text_label)
+
+    const question_text=document.createElement("input")
+    question_text.setAttribute("id", "question")
+    question_text.setAttribute("name", "question")
+    question_text.value = question.question
+    question_details.appendChild(question_text)
+    
+    for(i=1; i<=4; i+=1)
+    {
+        const row = document.createElement("div")
+        row.style.display = "flex"
+        row.style.alignItems = "center"
+        row.style.gap = "0.5rem"
+
+        const radio_button = document.createElement("input")
+        radio_button.setAttribute("id", `answer_${i}_radio`)
+        radio_button.setAttribute("name", "correct_answer")
+        radio_button.setAttribute("value", i)
+        radio_button.setAttribute("type", "radio")
+        row.appendChild(radio_button)
+
+        const label = document.createElement("label")
+        label.setAttribute("for", `answer_${i}_radio`)
+        label.textContent = `answer_${i}`
+        row.appendChild(label)
+
+        const answer_text=document.createElement("input")
+        answer_text.setAttribute("id", `answer_${i}`)
+        answer_text.setAttribute("name", `answer_${i}`)
+        answer_text.value = question.answers[i - 1]
+        row.appendChild(answer_text)
+
+        question_details.appendChild(row)
+    }
+    const correct_answer = question["correct_answer"]
+    const correct_answer_radio = document.getElementById(`answer_${correct_answer}_radio`)
+    correct_answer_radio.setAttribute("checked", "1")
+}
+
+async function loadQuestions()
+{
+    const statusMessage = document.getElementById("request_status")
+    try {
+        const response = await fetch("/api/get_questions", {
+            method: "GET",
+        })
+        const result = await response.json()
+        const message = result.error || result.message
+        statusMessage.textContent = `Status ${response.status}${message ? `: ${message}` : ""}`
+        questions = result.questions
+        renderQuestions();
+    } catch (error) {
+        statusMessage.textContent = `Request failed: ${error.message}`
+    }   
+}
+
+function getSelectedQuestionId()
+{
+    const selectedQuestion = document.querySelector('input[name="question_id"]:checked')
+    const question_id = selectedQuestion ? selectedQuestion.value : null
+    return question_id
+}
+
+function onSaveButton()
+{
+    const question_details = document.getElementById("question_details")
+    const formJSON = Object.fromEntries(new FormData(question_details).entries())
+
+    const question_id = getSelectedQuestionId()
+    const question = questions[question_id]
+    
+    for (const key of ["question", "correct_answer"])
+    {
+        question[key] = formJSON[key]
+    }
+    const answers = Array.from({ length: 4 }, (_, i) => formJSON[`answer_${i + 1}`])
+    question.answers = answers
+    questions[question_id] = question
+    // call backend /update_questions(question_id, antion="update", question)
+}
+
+
+function onDeleteButton()
+{
+    const question_id = getSelectedQuestionId()
+    if (question_id !== null)
+    {
+        delete questions[question_id]
+        renderQuestions()
+        document.getElementById("question_details").replaceChildren()
+    }
+    // call backend /update_questions(question_id, antion="delete", question_id)
+
+}
+function onLoadDocument()
+{
+    document.getElementById("save_button").addEventListener("click", onSaveButton)
+    document.getElementById("delete_button").addEventListener("click", onDeleteButton)
+    loadQuestions()
+}
+
+document.addEventListener("DOMContentLoaded", onLoadDocument)
