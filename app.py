@@ -29,22 +29,36 @@ def teacher():
 @application.route('/api/submit', methods=['POST'])
 def on_submit():
     payload = flask.request.get_json(silent=True)
-    if not isinstance(payload, dict):
-        return flask.jsonify(status=400, error='Request body must be a JSON object.'), 400
+    action = payload.get('action')
 
-    logging.info('Received quiz submission')
-    logging.info(payload)
-    transformed_form = transform(payload)
+    if action not in ('add', 'delete', 'update'):
+        return flask.jsonify(status=400, error=f'Wrong action: {action}.'), 400
+
     with lock:
         try:
             with open(DATA_FILE) as f:
                 questions = json.load(f)
         except:
-                questions = []
-        questions += transformed_form
+                questions = {}
 
-        with open(DATA_FILE, "w") as f:
-             json.dump(questions, f, indent=4)
+        if action == 'add':
+            new_questions = payload.get('questions')
+            if not isinstance(new_questions, dict):
+                return flask.jsonify(status=400, error='Request body must be a JSON object.'), 400
+
+            logging.info('Received quiz submission')
+            logging.info(new_questions)
+            transformed_form = transform(new_questions)
+            questions.update(transformed_form)
+        elif action == 'delete':
+            pass
+        elif action == 'update':
+            pass
+        else:
+            return flask.jsonify(status=400, error=f'Wrong action: {action}.'), 400
+
+    with open(DATA_FILE, "w") as f:
+        json.dump(questions, f, indent=4)
 
     return flask.jsonify(status=200, error=None), 200
 

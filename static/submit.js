@@ -8,12 +8,16 @@ async function onSubmitButton()
     const formJSON = Object.fromEntries(new FormData(form).entries())
     console.log(formJSON)
     const statusMessage = document.getElementById("submit_status")
+    const payload = {
+        'action': 'add',
+        'questions': formJSON,
+    }
 
     try {
         const response = await fetch("/api/submit", {
             method: "POST",
             headers: { "Content-Type": "application/json" },
-            body: JSON.stringify(formJSON)
+            body: JSON.stringify(payload)
         })
         const result = await response.json()
         const message = result.error || result.message
