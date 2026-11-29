@@ -5,8 +5,22 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>questions dispaly</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='history_quiz.css') }}">
+    <style>
+        ul {
+        list-style-type: none;
+        margin: 0;
+        padding: 0;
+    }
+    </style>
 </head>
 <body>
+    <p>nav bar</p>
+    <ul>
+  <li><a href="http://localhost/">Home</a></li>
+  <li><a href="http://localhost/copypaste">copypaste</a></li>
+  <li><a href="http://localhost/teacher">teacher</a></li>
+  <li><a href="http://localhost/about">About</a></li>
+    </ul>
     <h1>displayed questions</h1>
     <div id="displayed_questions"></div>
     <br>

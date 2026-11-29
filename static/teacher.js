@@ -111,7 +111,7 @@ function getSelectedQuestionId()
     return question_id
 }
 
-function onSaveButton()
+async function onSaveButton()
 {
     const question_details = document.getElementById("question_details")
     const formJSON = Object.fromEntries(new FormData(question_details).entries())
@@ -126,11 +126,28 @@ function onSaveButton()
     const answers = Array.from({ length: 4 }, (_, i) => formJSON[`answer_${i + 1}`])
     question.answers = answers
     questions[question_id] = question
-    // call backend /update_questions(question_id, antion="update", question)
+    const statusMessage = document.getElementById("submit_status")
+    const payload = {
+        'action': 'update',
+        'question': question,
+    }
+
+    try {
+        const response = await fetch("/api/submit", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload)
+        })
+        const result = await response.json()
+        const message = result.error || result.message
+        statusMessage.textContent = `Status ${response.status}${message ? `: ${message}` : ""}`
+    } catch (error) {
+        statusMessage.textContent = `Request failed: ${error.message}`
+    }   
 }
 
 
-function onDeleteButton()
+async function onDeleteButton()
 {
     const question_id = getSelectedQuestionId()
     if (question_id !== null)
@@ -139,8 +156,24 @@ function onDeleteButton()
         renderQuestions()
         document.getElementById("question_details").replaceChildren()
     }
-    // call backend /update_questions(question_id, antion="delete", question_id)
+    const statusMessage = document.getElementById("submit_status")
+    const payload = {
+        'action': 'delete',
+        'question_id': question_id,
+    }
 
+    try {
+        const response = await fetch("/api/submit", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload)
+        })
+        const result = await response.json()
+        const message = result.error || result.message
+        statusMessage.textContent = `Status ${response.status}${message ? `: ${message}` : ""}`
+    } catch (error) {
+        statusMessage.textContent = `Request failed: ${error.message}`
+    }
 }
 function onLoadDocument()
 {

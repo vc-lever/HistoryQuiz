@@ -4,7 +4,7 @@ import sys
 import json
 from threading import Lock
 import os
-from transform_json import transform
+from transform_json import transform, validate, validate_question
 DATA_FILE = "data/questions.json"
 
 logging.basicConfig(level=logging.INFO, stream=sys.stdout)
@@ -13,6 +13,10 @@ application = flask.Flask(__name__)
 lock = Lock()
 
 os.makedirs('data', exist_ok=True)
+
+@application.route('/copypaste')
+def copy_paste():
+    return flask.render_template('copy_paste.html')
 
 @application.route('/')
 def home():
@@ -49,11 +53,19 @@ def on_submit():
             logging.info('Received quiz submission')
             logging.info(new_questions)
             transformed_form = transform(new_questions)
+            if (error := validate(transformed_form)):
+                return flask.jsonify(status=400, error=error), 400
+
             questions.update(transformed_form)
         elif action == 'delete':
-            pass
+            deleted_question = payload.get('question_id')
+            questions.pop(deleted_question)
         elif action == 'update':
-            pass
+           updated_question = payload.get('question')
+           if (error := validate_question(updated_question)):
+                return flask.jsonify(status=400, error=error), 400
+           questions[updated_question.get('question_id')] = updated_question
+           
         else:
             return flask.jsonify(status=400, error=f'Wrong action: {action}.'), 400
 

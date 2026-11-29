@@ -12,11 +12,11 @@ def transform(input_json: dict) -> dict:
         question_text = input_json[question_key]
         answers = []
         correct_answer_key = f'correct_answer{q}'
-        correct_answer = input_json[correct_answer_key]
+        correct_answer = int(input_json[correct_answer_key]) 
         question_id = str(uuid.uuid4())
         for a in range(1, 5):
             answer_key = f'question_{q}_answer_{a}'
-            answer_text = input_json[answer_key]
+            answer_text = input_json[answer_key].strip()
             answers.append(answer_text)
 
         question = {
@@ -31,6 +31,25 @@ def transform(input_json: dict) -> dict:
         }
         questions[question_id] = question
     return questions
+
+def validate(questions: dict):
+    question_id: str
+    question: dict
+    for i, (question_id, question) in enumerate(questions.items()):
+        if question_id != question['question_id']:
+            return f'Error in question: {i}: id mismatch'
+        if (error := validate_question(question)):
+            return f'Error in question {i + 1}: ' + error
+    return None
+            
+
+def validate_question(question: dict):
+    answers = question['answers']
+    correct_answer = question['correct_answer'] - 1
+    if not answers[correct_answer]:
+        return 'correct answer cant be empty'
+    
+        
 
 
 def transform2(input_json):

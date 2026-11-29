@@ -7,21 +7,29 @@
     <link rel="stylesheet" href="{{ url_for('static', filename='history_quiz.css') }}">
 </head>
 <body>
+    <p>nav bar</p>
+    <ul>
+  <li><a href="http://localhost/">Home</a></li>
+  <li><a href="http://localhost/copypaste">copypaste</a></li>
+  <li><a href="http://localhost/teacher">teacher</a></li>
+  <li><a href="http://localhost/about">About</a></li>
+</ul>
     <h1>Submit your questions</h1>
+    <p>if you're doing a torf question please indicate whether the question is TRUE or FALSE in the first two answer fields and indicate the correct one using the radio button.</p>
 
     <form id="submit_form">
         <label for="student_name">Your name:</label>
-        <input id="student_name" name="student_name" required>
+        <input id="student_name" name="student_name" value = "Vadim Chikalov" required>
 
         {% for question in range(1, 6) %}
         <p>Question {{ question }}</p>
         <label for="question_{{question}}">Enter question {{question}} text:</label>
-        <input id="question_{{question}}" name="question_{{question}}" required>
+        <input id="question_{{question}}" name="question_{{question}}" value="question_{{question}}" required>
         <p>Enter answers and select the correct one</p>
             {% for answer in range(1, 5) %}
             <label for="question_{{question}}_answer_{{answer}}">Enter answer {{answer}}</label>
-                <input id="question_{{question}}_answer_{{answer}}" name="question_{{question}}_answer_{{answer}}" required>
-                <input type="radio" name="correct_answer{{question}}" value="{{answer}}" required>    
+                <input id="question_{{question}}_answer_{{answer}}" name="question_{{question}}_answer_{{answer}}" value="answer_{{question}}_{{answer}}"{% if answer < 3 %} required{% endif %}>
+                <input type="radio" name="correct_answer{{question}}" value="{{answer}}" required {% if answer == 2 %} checked {% endif %}>    
                 <br>
             {% endfor %}
             <!--input type="radio" id="1{{question}}" name="correct_answer{{question}}" value="1">
@@ -31,7 +39,7 @@
             <label for="correct_answer{{question}}">3</label><br>
             <input type="radio" id="4{{question}}" name="correct_answer{{question}}" value="4">
             <label for="correct_answer{{question}}">4</label><br-->
-        {% endfor %}
+            {% endfor %}
         <br>
         <br>
         <button id="submit_button" type="button">Submit</button>
