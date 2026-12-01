@@ -21,6 +21,8 @@ def transform(input_json: dict) -> dict:
 
         question = {
             'student_name': input_json['student_name'],
+            'student_block': input_json['student_block'],
+            'student_chapters': input_json['student_chapters'],
             'timestamp': timestamp,
             # assemble question in the output format
             'question': question_text,

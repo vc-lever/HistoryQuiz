@@ -40,6 +40,14 @@ function onSelectQuestion()
     author.textContent = "author: " + question.student_name
     question_details.appendChild(author)
     
+    const chapters = document.createElement("p")
+    chapters.textContent = "chapters: " + question.student_chapters
+    question_details.appendChild(chapters)
+
+    const block = document.createElement("p")
+    block.textContent = "block: " + question.student_block
+    question_details.appendChild(block)
+
     const timestamp = document.createElement("p")
     timestamp.textContent = "time submitted: " + question.timestamp
     question_details.appendChild(timestamp)

@@ -9,10 +9,10 @@
 <body>
     <p>nav bar</p>
     <ul>
-  <li><a href="http://localhost/">Home</a></li>
-  <li><a href="http://localhost/copypaste">copypaste</a></li>
-  <li><a href="http://localhost/teacher">teacher</a></li>
-  <li><a href="http://localhost/about">About</a></li>
+  <li><a href="/">Home</a></li>
+  <li><a href="/copypaste">copypaste</a></li>
+  <li><a href="/teacher">teacher</a></li>
+  <li><a href="/about">About</a></li>
 </ul>
     <h1>Submit your questions</h1>
     <p>if you're doing a torf question please indicate whether the question is TRUE or FALSE in the first two answer fields and indicate the correct one using the radio button.</p>
@@ -20,7 +20,10 @@
     <form id="submit_form">
         <label for="student_name">Your name:</label>
         <input id="student_name" name="student_name" value = "Vadim Chikalov" required>
-
+        <label for="student_block">Your block:</label>
+        <input id="student_block" name="student_block" value = "3" required>
+        <label for="student_chapters">the chapters you're covering:</label>
+        <input id="student_chapters" name="student_chapters" value = "16.1-16.3" required>
         {% for question in range(1, 6) %}
         <p>Question {{ question }}</p>
         <label for="question_{{question}}">Enter question {{question}} text:</label>
