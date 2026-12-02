@@ -23,12 +23,20 @@ async function onSubmitButton()
         const message = result.error || result.message
         console.log(`Status ${response.status}${message ? `: ${message}` : ""}`)
         
-        statusMessage.replaceChildren(document.createTextNode("Questions submitted "))
-        const okButton = document.createElement("button")
-        okButton.type = "button"
-        okButton.textContent = "OK"
-        okButton.addEventListener("click", () => statusMessage.replaceChildren())
-        statusMessage.appendChild(okButton)
+        if (response.status === 200) {
+            const dialog = document.createElement("dialog")
+            dialog.appendChild(document.createTextNode("Questions submitted "))
+            const okButton = document.createElement("button")
+            okButton.type = "button"
+            okButton.textContent = "OK"
+            okButton.addEventListener("click", () => {
+                dialog.close()
+                dialog.remove()
+            })
+            dialog.appendChild(okButton)
+            document.body.appendChild(dialog)
+            dialog.showModal()
+        }
         
     } catch (error) {
         statusMessage.textContent = `Request failed: ${error.message}`
