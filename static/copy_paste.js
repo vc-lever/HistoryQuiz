@@ -1,4 +1,6 @@
 let questions = null
+let password = null
+
 function render2()
 {
     const display = document.getElementById("questions")
@@ -34,12 +36,24 @@ function render2()
 document.addEventListener("DOMContentLoaded", loadQuestions)
 async function loadQuestions()
 {
+    if (!password) {
+        password = window.prompt("Enter the teacher password:") || ""
+        if (!password) {
+            return
+        }
+    }
     const statusMessage = document.getElementById("request_status")
     try {
         const response = await fetch("/api/get_questions", {
-            method: "GET",
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({"password": password})
         })
         const result = await response.json()
+        if (result.status == 401) {
+            alert('Invalid password, reload the page')
+            return false
+        }
         const message = result.error || result.message
         statusMessage.textContent = `Status ${response.status}${message ? `: ${message}` : ""}`
         questions = result.questions

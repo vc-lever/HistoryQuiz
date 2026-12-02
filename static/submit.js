@@ -21,7 +21,15 @@ async function onSubmitButton()
         })
         const result = await response.json()
         const message = result.error || result.message
-        statusMessage.textContent = `Status ${response.status}${message ? `: ${message}` : ""}`
+        console.log(`Status ${response.status}${message ? `: ${message}` : ""}`)
+        
+        statusMessage.replaceChildren(document.createTextNode("Questions submitted "))
+        const okButton = document.createElement("button")
+        okButton.type = "button"
+        okButton.textContent = "OK"
+        okButton.addEventListener("click", () => statusMessage.replaceChildren())
+        statusMessage.appendChild(okButton)
+        
     } catch (error) {
         statusMessage.textContent = `Request failed: ${error.message}`
     }

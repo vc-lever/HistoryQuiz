@@ -5,9 +5,13 @@ import json
 from threading import Lock
 import os
 from transform_json import transform, validate, validate_question
+from dotenv import load_dotenv
 DATA_FILE = "data/questions.json"
 
 logging.basicConfig(level=logging.INFO, stream=sys.stdout)
+
+load_dotenv()
+password = os.environ['PASSWORD']
 
 application = flask.Flask(__name__)
 lock = Lock()
@@ -74,9 +78,12 @@ def on_submit():
 
     return flask.jsonify(status=200, error=None), 200
 
-@application.route('/api/get_questions', methods=['GET'])
+@application.route('/api/get_questions', methods=['POST'])
 def on_get_questions():
     logging.info('Received get_questions')
+    payload = flask.request.get_json(silent=True)
+    if not payload or not (pwd := payload.get('password')) or (pwd != password):
+        return flask.jsonify(status=401, error="Unauthorized")
     with lock:
         try:
             with open(DATA_FILE) as f:

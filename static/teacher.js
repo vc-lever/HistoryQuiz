@@ -1,4 +1,5 @@
 let questions = null
+let password = null
 
 function renderQuestions()
 {
@@ -97,12 +98,26 @@ function onSelectQuestion()
 
 async function loadQuestions()
 {
+    if (!password) {
+        password = window.prompt("Enter the teacher password:") || ""
+        if (!password) {
+            return
+        }
+    }
+
     const statusMessage = document.getElementById("request_status")
     try {
         const response = await fetch("/api/get_questions", {
-            method: "GET",
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({"password": password})
         })
+        
+
         const result = await response.json()
+        if (!check_result(result)) {
+            return
+        }
         const message = result.error || result.message
         statusMessage.textContent = `Status ${response.status}${message ? `: ${message}` : ""}`
         questions = result.questions
@@ -138,6 +153,7 @@ async function onSaveButton()
     const payload = {
         'action': 'update',
         'question': question,
+        'password': password,
     }
 
     try {
@@ -147,6 +163,7 @@ async function onSaveButton()
             body: JSON.stringify(payload)
         })
         const result = await response.json()
+        check_result(result)
         const message = result.error || result.message
         statusMessage.textContent = `Status ${response.status}${message ? `: ${message}` : ""}`
     } catch (error) {
@@ -154,6 +171,13 @@ async function onSaveButton()
     }   
 }
 
+function check_result(result) {
+    if (result.status == 401) {
+        alert('Invalid password, reload the page')
+        return false
+    }
+    return true
+}
 
 async function onDeleteButton()
 {
@@ -168,6 +192,7 @@ async function onDeleteButton()
     const payload = {
         'action': 'delete',
         'question_id': question_id,
+        'password': password,
     }
 
     try {
@@ -177,6 +202,8 @@ async function onDeleteButton()
             body: JSON.stringify(payload)
         })
         const result = await response.json()
+        check_result(result)
+        
         const message = result.error || result.message
         statusMessage.textContent = `Status ${response.status}${message ? `: ${message}` : ""}`
     } catch (error) {

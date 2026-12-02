@@ -7,16 +7,9 @@
     <link rel="stylesheet" href="{{ url_for('static', filename='history_quiz.css') }}">
 </head>
 <body>
-    
-   <nav class="navbar">
-    <ul>
-  <li><a href="/">Home</a></li>
-  <li><a href="/copypaste">copypaste</a></li>
-  <li><a href="/teacher">teacher</a></li>
-  </nav>
-    </ul>
+    {%include "navbar.html" %} 
     <h1>Submit your questions</h1>
-    <h3>if you're doing a torf question please indicate whether the question is TRUE or FALSE in the first two answer fields and indicate the correct one using the radio button.</h3>
+    <h3>if you're doing a true-or-false question please indicate whether the question is TRUE or FALSE in the first two answer fields and indicate the correct one using the radio button.</h3>
 
     <form id="submit_form">
         <label for="student_name">Your name:</label>

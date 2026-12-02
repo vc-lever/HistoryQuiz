@@ -9,17 +9,8 @@
     
 </head>
 <body>
-    
-    <nav class="navbar">
-    <ul>
-  <li><a href="/">Home</a></li>
-  <li><a href="/copypaste">copypaste</a></li>
-  <li><a href="/teacher">teacher</a></li>
-  </nav>
-    </ul>
-     <div id="questions"></div>
+    {%include "navbar.html" %}
+    <div id="questions"></div>
     <script src="{{ url_for('static', filename='copy_paste.js') }}"></script>
     <p id="request_status" role="status" aria-live="polite"></p>
-
-
 </body>
