@@ -1,3 +1,32 @@
-h1 {
+p,label,li,ol {
+    color: #FDEB9E;
     font-family: Arial, Helvetica, sans-serif;
+}
+.navbar a {
+    color: #FDEB9E;
+    padding: 15px;
+    display: block;
+    text-align: center;
+    text-decoration: none;
+}
+.navbar li {
+    float: left;
+}
+.navbar a:hover {
+    background-color: #7AE2CF;
+}
+h1,h3 {
+    color: #FDEB9E;
+    font-family: Arial, Helvetica, sans-serif;
+}
+.navbar ul {
+    background-color: #077A7D;
+    list-style: none;
+    padding: 0px;
+    margin: 0px;
+    overflow: hidden;
+    
+}
+body {
+  background-color: #06202B;
 }
