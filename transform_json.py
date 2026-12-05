@@ -3,7 +3,7 @@ from datetime import datetime
 import uuid
 
 def transform(input_json: dict) -> dict:
-    timestamp = datetime.now().isoformat()
+    timestamp = datetime.now().isoformat(timespec='minutes',sep=':')
     submission_id = str(uuid.uuid4())
 
     questions = {}
