@@ -1,4 +1,4 @@
-p,label,li,ol {
+p,label,li,ol,h3,h1 {
     color: #D2CF9A;
     font-family: Arial, Helvetica, sans-serif;
 }
@@ -15,10 +15,10 @@ p,label,li,ol {
 .navbar a:hover {
     background-color: rgba(50, 61, 37, 0.7);
 }
-h1,h3 {
-    color: #D2CF9A;
-    font-family: Arial, Helvetica, sans-serif;
+h1 {
+   color: #9A7E3B
 }
+
 .navbar ul {
     background-color: rgba(50, 61, 37, 0.5);
     list-style: none;
@@ -26,9 +26,23 @@ h1,h3 {
     margin: 0px;
     overflow: hidden;
 }
-input {
-  width: 100%;
+input,.question_text{
+   background-color: #323D25;
+   color: #D2CF9A;
 }
+.question_text {
+    width: 95%;
+}
+.radio_button {
+    accent-color: #9A7E3B;
+}
+
 body {
   background-color: #28301C;
+}
+
+button {
+    border-radius: 5px;
+    background-color:#D2CF9A;
+    color:#28301C;
 }

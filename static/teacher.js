@@ -17,6 +17,7 @@ function renderQuestions()
         radio_button.setAttribute("name", "question_id")
         radio_button.setAttribute("value", key)
         radio_button.setAttribute("type", "radio")
+        radio_button.className = "radio_button"
         radio_button.addEventListener("change", onSelectQuestion)
         
         row.appendChild(radio_button)
@@ -38,24 +39,24 @@ function onSelectQuestion()
     question_details.replaceChildren()
     
     const author = document.createElement("p")
-    author.textContent = "author: " + question.student_name
+    author.textContent = "Author: " + question.student_name
     question_details.appendChild(author)
     
     const chapters = document.createElement("p")
-    chapters.textContent = "chapters: " + question.student_chapters
+    chapters.textContent = "Chapters: " + question.student_chapters
     question_details.appendChild(chapters)
 
     const block = document.createElement("p")
-    block.textContent = "block: " + question.student_block
+    block.textContent = "Block: " + question.student_block
     question_details.appendChild(block)
 
     const timestamp = document.createElement("p")
-    timestamp.textContent = "time submitted: " + question.timestamp
+    timestamp.textContent = "Time submitted: " + question.timestamp
     question_details.appendChild(timestamp)
 
     const question_text_label = document.createElement("label")
     question_text_label.setAttribute("for", "question")
-    question_text_label.textContent = "question text:"
+    question_text_label.textContent = "Question: "
     question_details.appendChild(question_text_label)
 
     const question_text=document.createElement("input")
@@ -63,7 +64,8 @@ function onSelectQuestion()
     question_text.setAttribute("name", "question")
     question_text.value = question.question
     question_details.appendChild(question_text)
-    
+
+    const letters = "abcd"    
     for(i=1; i<=4; i+=1)
     {
         const row = document.createElement("div")
@@ -76,11 +78,12 @@ function onSelectQuestion()
         radio_button.setAttribute("name", "correct_answer")
         radio_button.setAttribute("value", i)
         radio_button.setAttribute("type", "radio")
+        radio_button.className = "radio_button"
         row.appendChild(radio_button)
 
         const label = document.createElement("label")
         label.setAttribute("for", `answer_${i}_radio`)
-        label.textContent = `answer_${i}`
+        label.textContent = `${letters[i - 1]}. `
         row.appendChild(label)
 
         const answer_text=document.createElement("input")
